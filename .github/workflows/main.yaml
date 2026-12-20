@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/release')
     steps:
       - name: Configure Git for SHA-256
         run: git config --global init.defaultObjectFormat sha256
