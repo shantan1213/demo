@@ -20,7 +20,6 @@ jobs:
           distribution: temurin
       - name: Build with Maven
         run: mvn clean install
-        cache: maven
       - name: upload artifact
         uses: actions/upload-artifact@v7
         with:
