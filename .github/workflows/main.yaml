@@ -2,7 +2,7 @@ name: spring boot project ci cd demo
 on:
   push:
     branches:
-      - master
+      - main
   workflow_dispatch:
 
 jobs:
