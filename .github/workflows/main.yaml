@@ -42,14 +42,22 @@ jobs:
   build-tag:
     name: Push Tag
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     if: github.event_name == 'push' && (github.ref == 'refs/heads/release')
     steps:
       - name: Configure Git for SHA-256
         run: git config --global init.defaultObjectFormat sha256
       - name: Checkout code
         uses: actions/checkout@v5
-      - name: build-tag
-        run: git tag "v${{ github.sha }}"
+      - name: Generate and create tag
+        id: tag
+        run: |
+          tag="demo-app-$(git rev-parse --short=7 "$GITHUB_SHA")"
+          git tag "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: push tag
-        run: git push origin "v${{ github.sha }}"
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: git push origin "$TAG"
 
