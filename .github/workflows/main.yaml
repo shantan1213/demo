@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - release
   workflow_dispatch:
 
 jobs:
@@ -36,3 +37,15 @@ jobs:
           context: .
           push: true
           tags: shantan1213/dev:demo-app.${{ github.sha }}
+  build-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git for SHA-256
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: build-tag
+        run: git tag "v${{ github.sha }}"
+      - name: push tag
+        run: git push origin "v${{ github.sha }}"
+
