@@ -8,7 +8,9 @@ on:
 
 jobs:
   build:
+    name: Build and Push Docker Image
     runs-on: ubuntu-latest
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main')
     steps:
       - name: Configure Git for SHA-256
         run: git config --global init.defaultObjectFormat sha256
@@ -38,6 +40,7 @@ jobs:
           push: true
           tags: shantan1213/dev:demo-app.${{ github.sha }}
   build-tag:
+    name: Push Tag
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && (github.ref == 'refs/heads/release')
     steps:
